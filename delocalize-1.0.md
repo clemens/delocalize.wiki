@@ -1,3 +1,4 @@
+# Idea
 I've been thinking a lot about the issues that delocalize currently has and has had in the past.
 
 Lots of the issues that we've had with delocalize over the years seem to have come from the fact that it is just too involved with Rails inner workings – ActiveRecord/ActiveModel in particular. The tight coupling to AR/AM is particularly worrying since i18n/l10n are frontend rather than backend concerns: It shouldn't be the model layer's responsibility to parse user input and since delocalize is currently implemented in the model layer, it is doing things on the wrong level.
@@ -18,4 +19,9 @@ While I acknowledge that this means more setup compared to the original implemen
 
 What are your opinions on this?
 
-Please append your opinions to this wiki page and include your GitHub username followed by the date and your thoughts. Thanks!
+**Please append your opinions to this wiki page and include your GitHub username followed by the date and your thoughts. Thanks!**
+
+# Your thoughts
+
+## @github_username (21 April 2013)
+I think that ...
