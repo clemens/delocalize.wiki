@@ -17,3 +17,5 @@ delocalize would then be executed as a `before_filter`, check if `params[:produc
 While I acknowledge that this means more setup compared to the original implementation (even more than the `spike` branch), it has the benefit of being much less involved with Rails' inner workings and thus being much less brittle. Also, delocalizing could be done on a case by case basis (e.g. not using it in API controllers where programmers can be trusted/forced to use certain formats) and even customized as necessary just like any other `before_filter`.
 
 What are your opinions on this?
+
+Please append your opinions to this wiki page and include your GitHub username followed by the date and your thoughts. Thanks!
