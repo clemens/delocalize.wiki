@@ -23,5 +23,5 @@ What are your opinions on this?
 
 # Your thoughts
 
-## @github_username (21 April 2013)
-I think that ...
+## @noniq (22 April 2013)
+I think that's exactly the right thing to do, so +1 from me. (Last time I struggled with some problem caused by delocalizing in the model layer, I tried to rethink the whole concept and came to conclusion very similar to yours … never got around to implement it, though :-| )
