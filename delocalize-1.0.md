@@ -15,7 +15,16 @@ end
 
 delocalize would then be executed as a `before_filter`, check if `params[:product]` is set and finally check for the presence of `price` and `available_at` and convert them as usual.
 
+Regarding the localization of stored data (i.e. forms), delocalize could store the data based on conventions and use them in forms automatically. For cases where conventions can't be followed, the data could be exposed via a helper method. I'm thinking along the following lines:
+
+* A model `Product` has a numeric field `price` and an `available_at` datetime (just like in the example above).
+* If the controller uses the `delocalize` filter mentioned above, the localized values are automatically stored in a hash that is accessible using a helper method.
+* This helper method could provide an API like this: `delocalize_localized_value(@product, :price)`. This would result in a lookup like `delocalize_localized_values[:products]['1'][:price]` (1 is the primary key).
+* If one needs to break the convention, the helper method can be used manually.
+
 While I acknowledge that this means more setup compared to the original implementation (even more than the `spike` branch), it has the benefit of being much less involved with Rails' inner workings and thus being much less brittle. Also, delocalizing could be done on a case by case basis (e.g. not using it in API controllers where programmers can be trusted/forced to use certain formats) and even customized as necessary just like any other `before_filter`.
+
+Also note that I haven't quite figured out the localization part – so consider this work in progress and feel free to share your thoughts on that part.
 
 What are your opinions on this?
 
