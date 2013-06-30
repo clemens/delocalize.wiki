@@ -34,3 +34,47 @@ What are your opinions on this?
 
 ## @noniq (22 April 2013)
 I think that's exactly the right thing to do, so +1 from me. (Last time I struggled with some problem caused by delocalizing in the model layer, I tried to rethink the whole concept and came to conclusion very similar to yours … never got around to implement it, though :-| )
+
+## @daniel-rikowski (30 June 2013)
+I also think this is the way to go. I hacked together a quick-and-dirty Rails controller concern which implements this functionality:
+
+``` ruby
+module Delocalizer
+  extend ActiveSupport::Concern
+  
+  module ClassMethods
+    def delocalize(attributes)
+      before_filter -> { delocalize_params(params, attributes) }
+    end
+  end
+
+  private
+  def delocalize_params(params, attributes)
+    attributes.each do |key, value|
+      next unless params.key?(key)
+      if [:date, :time, :numeric].include?(value)
+        params[key] = value.to_s.classify.constantize.parse_localized(params[key])
+      else
+        delocalize_params(params[key], value)
+      end
+    end
+  end
+end
+```
+
+This also works with nested attributes:
+
+``` ruby
+  delocalize item: { amount: :numeric, effective_date: :time,
+                     transaction_attributes: { amount: :numeric, effective_date: :time } }
+```
+
+I guess this still needs some work, but currently I'm using the above code in production (except for some syntactic sugar provided by Rails 4.0 and Ruby 2.0 )
+
+One additional thought: I think it would be possible to derive the data types by looking at the models (`Model.columns_hash['my_column_name'].type`) That way the `delocalize` statement could be condensed and it would look a lot like `strong_parameters` code:
+
+``` ruby
+delocalize item: [:amount, :effective_date, transaction_attributes: [:amount, :effective_date]]
+```
+But that would definitely be a lot more code and would also introduce additional work for other ORM adapters like Mongoid etc, so I'm not sure if this is worth the effort.
+
