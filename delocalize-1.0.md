@@ -78,3 +78,8 @@ delocalize item: [:amount, :effective_date, transaction_attributes: [:amount, :e
 ```
 But that would definitely be a lot more code and would also introduce additional work for other ORM adapters like Mongoid etc, so I'm not sure if this is worth the effort.
 
+**Clemens:**
+Thanks for sharing this, Daniel, that looks intriguing.
+Questions:
+- Is there a specific reason why you use the proc form for your `before_filter`? `params` and `attributes` would both be accessible directly in the filter, right?
+- Do you have any input on the localizing part (i.e. forms)?
