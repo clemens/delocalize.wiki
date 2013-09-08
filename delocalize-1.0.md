@@ -83,3 +83,8 @@ Thanks for sharing this, Daniel, that looks intriguing.
 Questions:
 - Is there a specific reason why you use the proc form for your `before_filter`? `params` and `attributes` would both be accessible directly in the filter, right?
 - Do you have any input on the localizing part (i.e. forms)?
+
+**Daniel:**
+There is no reason to use a proc. It's just a remnant from my inital experimenting.
+
+I'm not sure if I correctly understood the part on form localization. If it is about setting the value of form inputs (e.g. ``value: number_to_currency(@product.price)``) then currently I can't imagine any helper/dsl/syntax which is more concise than manually calling the existing I18n helpers. Especially considering the abundance of possible parameters. Even with the current system I often end up providing a `value` manually more often than sticking with the one provided by delocalize.
