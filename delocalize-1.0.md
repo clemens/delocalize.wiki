@@ -85,6 +85,6 @@ Questions:
 - Do you have any input on the localizing part (i.e. forms)?
 
 **Daniel:**
-There is no reason to use a proc. It's just a remnant from my inital experimenting.
+AFAIK the proc syntax is necessary to forward `attributes`. Another possibility would be to store them in a global variable, then one could use the symbol syntax. In any case it is not necessary to forward `params`.
 
 I'm not sure if I correctly understood the part on form localization. If it is about setting the value of form inputs (e.g. ``value: number_to_currency(@product.price)``) then currently I can't imagine any helper/dsl/syntax which is more concise than manually calling the existing I18n helpers. Especially considering the abundance of possible parameters. Even with the current system I often end up providing a `value` manually more often than sticking with the one provided by delocalize.
