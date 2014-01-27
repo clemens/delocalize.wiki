@@ -89,7 +89,7 @@ I think here the proc syntax is the most convenient one. Note that `delocalize_p
 
 I'm not sure if I correctly understood the part on form localization. If it is about setting the value of form inputs (e.g. ``value: number_to_currency(@product.price)``) then currently I can't imagine any helper/dsl/syntax which is more concise than manually calling the existing I18n helpers. Especially considering the abundance of possible parameters. Even with the current system I often end up providing a `value` manually more often than sticking with the one provided by delocalize.
 
-**Paolo:**
+## @paolodona (27 Jan 2014)
 
 I don't particularly like the repetition of specifying each attribute that needs to be delocalized per controller. 
 
