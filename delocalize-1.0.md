@@ -88,3 +88,25 @@ Questions:
 I think here the proc syntax is the most convenient one. Note that `delocalize_params` is called recursively with a subset of `params` and `attributes`, too. It would be possible to use a different method for the first level of the recursion in order to avoid the proc syntax of `before_filter`, but personally I don't think the code quality would benefit from that.
 
 I'm not sure if I correctly understood the part on form localization. If it is about setting the value of form inputs (e.g. ``value: number_to_currency(@product.price)``) then currently I can't imagine any helper/dsl/syntax which is more concise than manually calling the existing I18n helpers. Especially considering the abundance of possible parameters. Even with the current system I often end up providing a `value` manually more often than sticking with the one provided by delocalize.
+
+**Paolo:**
+
+I don't particularly like the repetition of specifying each attribute that needs to be delocalized per controller. 
+
+I've tried to play around with it and came up with the following:
+
+```ruby
+class ApplicationController < ActionController::Base
+  unlocalize /.*date/        => :date,
+             /date_of_birth/ => :date,
+             /.*time/        => :time,
+             /.*_amount/     => :numeric,
+             /.*_rate/       => :numeric
+end
+```
+This will scan any parameters matching the regular expressions provided, and delocalize as required.
+
+see code at:
+https://gist.github.com/paolodona/6214d5c677f640e19d41
+
+Also, this works with nested hashes or param arrays, let me know what you think.
