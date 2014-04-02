@@ -110,3 +110,18 @@ see code at:
 https://gist.github.com/paolodona/6214d5c677f640e19d41
 
 Also, this works with nested hashes or param arrays, let me know what you think.
+
+## @gregoriokusowski (02 Apr 2014)
+
+Rails was previously using ```attr_accessible``` for mass-assignment parameter filtering. Now its using strong_parameters as a way to do that. What do you guys think about apply delocalization on that moment?
+
+I mean, at the controller something like this:
+
+```ruby
+  def order_params
+    params
+      .require(:order)
+      .permit(:customer_id, :value, :emission_at)
+      .delocalize(:decimal => :value, :date => :emission_at)
+  end
+```
